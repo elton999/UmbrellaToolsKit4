@@ -49,7 +49,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
  "tests/src/engine/resources/ResourceManagerTest.cpp"
  "tests/src/engine/resources/TextResourceTest.cpp"
  "tests/src/engine/resources/FontResourceTest.cpp"
- "tests/src/engine/resources/ContentListResource.cpp"
+ "tests/src/engine/resources/ContentListResourceTest.cpp"
  "tests/src/engine/scene/SceneTest.cpp"
  "tests/src/engine/scene/SceneManagerTest.cpp"
  "tests/src/engine/scene/camera/CameraTest.cpp"

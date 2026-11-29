@@ -22,7 +22,7 @@ TEST_CASE("Add asset", "[AddAsset]")
     std::string path = "Testing/Temporary/asset.txt";
     std::string pathFake = "fakeasset.txt";
 
-    Umbrella::FileSystem::Write("content txt", path);
+    Umbrella::FileSystem::Write(path, "content txt");
 
     REQUIRE_FALSE(contentList.HasAsset(path));
     REQUIRE_FALSE(contentList.HasAsset(pathFake));
@@ -43,4 +43,28 @@ TEST_CASE("Add asset", "[AddAsset]")
 
     REQUIRE(settings.Path == path);
     REQUIRE(settings.Types == "txt");
+}
+
+TEST_CASE("build path")
+{
+    Umbrella::ContentListResource contentList = {};
+    std::string path = "Testing/Temporary/";
+
+    REQUIRE(contentList.GetBuildPath().empty());
+
+    contentList.SetBuildPath(path);
+
+    REQUIRE(contentList.GetBuildPath() == path);
+}
+
+TEST_CASE("content path")
+{
+    Umbrella::ContentListResource contentList = {};
+    std::string path = "Testing/Temporary/";
+
+    REQUIRE(contentList.GetContentPath().empty());
+
+    contentList.SetContentPath(path);
+
+    REQUIRE(contentList.GetContentPath() == path);
 }

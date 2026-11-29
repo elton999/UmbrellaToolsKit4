@@ -13,8 +13,8 @@ namespace Umbrella
     class ContentListResource : public ResourceContentIntegration
     {
         private:
-            std::map<std::string, ResourceSettings> _contentsById;
-            std::map<std::string, ResourceContentIntegration> _instanceByType;
+            std::map<std::string, ResourceSettings> _contentsById = {};
+            std::map<std::string, ResourceContentIntegration> _instanceByType = {};
             std::string _pathBuild;
             std::string _contentPath;
 

@@ -39,3 +39,21 @@ Umbrella::ResourceSettings Umbrella::ContentListResource::GetAssetById(std::stri
 void Umbrella::ContentListResource::BuildAsset(std::string id)
 {
 }
+
+void Umbrella::ContentListResource::SetBuildPath(std::string path)
+{
+}
+
+std::string Umbrella::ContentListResource::GetBuildPath()
+{
+    return "";
+}
+
+void Umbrella::ContentListResource::SetContentPath(std::string path)
+{
+}
+
+std::string Umbrella::ContentListResource::GetContentPath()
+{
+    return "";
+}

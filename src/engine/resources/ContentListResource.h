@@ -31,5 +31,11 @@ namespace Umbrella
             ResourceSettings GetAssetById(std::string id);
 
             void BuildAsset(std::string id);
+
+            void SetBuildPath(std::string path);
+            std::string GetBuildPath();
+
+            void SetContentPath(std::string path);
+            std::string GetContentPath();
     };
 } // namespace Umbrella

@@ -1,34 +1,47 @@
 #include "FileSystem.h"
-#include <iostream>
+#include <filesystem>
 #include <fstream>
+#include <iostream>
 
 std::string Umbrella::FileSystem::Read(std::string path)
 {
-	std::string result;
-    std::string resultfinal;
-	std::ifstream File(path);
+    std::string result;
+    std::string resultfinal = "";
+    std::ifstream File(path);
     bool isFirstLine = true;
 
-	while (std::getline(File, result))
-	{
+    if (!HasPath(path))
+    {
+        return resultfinal;
+    }
+
+    while (std::getline(File, result))
+    {
         if (isFirstLine)
             resultfinal = result;
         else
             resultfinal += "\n" + result;
 
         isFirstLine = false;
-	}
+    }
 
-	File.close();
+    File.close();
 
-	return resultfinal;
+    return resultfinal;
 }
 
 void Umbrella::FileSystem::Write(std::string path, std::string content)
 {
-	std::ofstream File(path);
+    std::ofstream File(path);
 
-	File << content;
+    File << content;
 
-	File.close();
+    File.close();
+}
+
+bool Umbrella::FileSystem::HasPath(std::string path)
+{
+    std::filesystem::path filePath = path;
+
+    return std::filesystem::exists(filePath);
 }

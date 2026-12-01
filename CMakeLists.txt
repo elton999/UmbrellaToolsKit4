@@ -1,5 +1,4 @@
 ﻿cmake_minimum_required (VERSION 3.10)
-
 project(game VERSION 0.1.0 LANGUAGES CXX)
 
 add_subdirectory("src/engine")
@@ -71,3 +70,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   catch_discover_tests(unit_tests)
 
 endif()
+
+add_subdirectory("src/editors/asset_browser")
+
+set_target_properties(asset_browser PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")

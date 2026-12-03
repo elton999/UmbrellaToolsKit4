@@ -23,6 +23,12 @@ else()
   add_executable(asset_browser "main.cpp")
 endif()
 
+target_sources(asset_browser PRIVATE
+"content_build/BuildContentMethod.h"
+"content_build/CopyFileBuildContentIntegration.h"
+"content_build/CopyFileBuildContentIntegration.cpp"
+)
+
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   target_link_libraries(asset_browser PRIVATE umbrella)
@@ -38,3 +44,17 @@ endif()
 
 target_include_directories(asset_browser PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/")
 target_link_libraries(asset_browser PUBLIC umbrella)
+
+enable_testing()
+include(CTest)
+include(Catch)
+
+add_executable(
+ asset_browser_tests
+  "tests/content_build/BuildContentMethodTest.cpp"
+  )
+
+target_link_libraries(asset_browser_tests PRIVATE Catch2::Catch2WithMain)
+
+catch_discover_tests(asset_browser_tests
+)

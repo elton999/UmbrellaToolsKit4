@@ -3,9 +3,9 @@
 
 namespace Asset
 {
-    class CopyFileBuildContentIntegration : public BuilContentMethod
+    class CopyFileBuildContentIntegration : public Asset::BuilContentMethod
     {
         public:
-            void Build() override;
+            void Build(std::string path) override;
     };
 } // namespace Asset

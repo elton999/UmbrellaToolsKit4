@@ -6,7 +6,7 @@ namespace Asset
     class BuilContentMethod
     {
         private:
-            std::string _path;
+            std::string _path = "";
 
         public:
             void SetBuildPath(std::string path)
@@ -17,6 +17,6 @@ namespace Asset
             {
                 return _path;
             }
-            virtual void Build() {}
+            virtual void Build(std::string path) {}
     };
 } // namespace Asset

@@ -5,13 +5,23 @@ if(NOT TARGET umbrella)
   add_subdirectory("../../engine" "${CMAKE_CURRENT_SOURCE_DIR}/")
 endif()
 
+if(NOT TARGET core)
+  add_subdirectory("../../engine/core" "${CMAKE_CURRENT_SOURCE_DIR}/core")
+endif()
+
+set(asset_browser_sources
+"content_build/BuildContentMethod.h"
+"content_build/CopyFileBuildContentIntegration.h"
+"content_build/CopyFileBuildContentIntegration.cpp"
+)
+
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
 endif()
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   add_executable(asset_browser "main.cpp")
 elseif(WIN32 AND CMAKE_BUILD_TYPE STREQUAL "Release")
-  add_executable(asset_browser WIN32 "main.cpp")
+  add_executable(asset_browser WIN32 "main.cpp" ${asset_browser_sources})
   if(MSVC)
     target_link_options(asset_browser PRIVATE "/SUBSYSTEM:WINDOWS" "/ENTRY:mainCRTStartup")
   endif()
@@ -20,20 +30,13 @@ elseif(WIN32 AND CMAKE_BUILD_TYPE STREQUAL "Release")
     target_link_options(asset_browser PRIVATE "-mwindows")
   endif()
 else()
-  add_executable(asset_browser "main.cpp")
+  add_executable(asset_browser "main.cpp" ${asset_browser_sources})
 endif()
 
-target_sources(asset_browser PRIVATE
-"content_build/BuildContentMethod.h"
-"content_build/CopyFileBuildContentIntegration.h"
-"content_build/CopyFileBuildContentIntegration.cpp"
-)
-
-
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-  target_link_libraries(asset_browser PRIVATE umbrella)
+  target_link_libraries(asset_browser PRIVATE umbrella core)
 else()
-  target_link_libraries(asset_browser PRIVATE umbrella)
+  target_link_libraries(asset_browser PRIVATE umbrella core)
 endif()
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
@@ -43,18 +46,19 @@ else()
 endif()
 
 target_include_directories(asset_browser PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/")
-target_link_libraries(asset_browser PUBLIC umbrella)
+target_link_libraries(asset_browser PUBLIC umbrella core)
 
 enable_testing()
 include(CTest)
 include(Catch)
 
 add_executable(
- asset_browser_tests
+   asset_browser_tests
+  ${asset_browser_sources}
   "tests/content_build/BuildContentMethodTest.cpp"
+  "tests/content_build/CopyFileBuildContentIntegrationTest.cpp"
   )
 
-target_link_libraries(asset_browser_tests PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(asset_browser_tests PRIVATE Catch2::Catch2WithMain umbrella core)
 
-catch_discover_tests(asset_browser_tests
-)
+catch_discover_tests(asset_browser_tests)

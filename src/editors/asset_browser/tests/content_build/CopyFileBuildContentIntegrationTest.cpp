@@ -7,7 +7,7 @@
 
 TEST_CASE("copy item to path build")
 {
-    std::string pathBuild = "Testing/Temporary/copyFile.txt";
+    std::string pathBuild = "Testing/Temporary/Created/copyFile.txt";
     std::string originalPath = "originalFile.txt";
     std::string content = "content build copy past";
 

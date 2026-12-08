@@ -1,0 +1,31 @@
+#pragma once
+#include "../../engine/resources/ResourceContentIntegration.h"
+#include "content_build/BuildContentMethod.h"
+#include <list>
+#include <string>
+
+namespace Asset
+{
+    struct AssetBuildSettings
+    {
+            std::string Id;
+            std::string Path;
+            std::string BuildPath;
+            BuildContentMethod BuildMethod;
+    };
+
+    class BuildListResource : Umbrella::ResourceContentIntegration
+    {
+        private:
+            std::string _buildPath;
+            std::list<AssetBuildSettings> _assets = {};
+
+        public:
+            void AddAsset(AssetBuildSettings asset);
+            bool HasAsset(AssetBuildSettings asset);
+            bool HasAssetId(std::string id);
+            void RemoveAsset(std::string id);
+
+            void BuildAllAssets();
+    };
+} // namespace Asset

@@ -13,6 +13,8 @@ set(asset_browser_sources
 "content_build/BuildContentMethod.h"
 "content_build/CopyFileBuildContentIntegration.h"
 "content_build/CopyFileBuildContentIntegration.cpp"
+"BuildListResource.h"
+"BuildListResource.cpp"
 )
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")

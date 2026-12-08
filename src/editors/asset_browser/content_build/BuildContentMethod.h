@@ -3,7 +3,7 @@
 
 namespace Asset
 {
-    class BuilContentMethod
+    class BuildContentMethod
     {
         private:
             std::string _path = "";

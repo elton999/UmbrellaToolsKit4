@@ -3,7 +3,7 @@
 
 namespace Asset
 {
-    class CopyFileBuildContentIntegration : public Asset::BuilContentMethod
+    class CopyFileBuildContentIntegration : public Asset::BuildContentMethod
     {
         public:
             void Build(std::string path) override;

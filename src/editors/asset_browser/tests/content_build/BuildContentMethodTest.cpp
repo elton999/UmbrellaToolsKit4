@@ -4,7 +4,7 @@
 
 TEST_CASE("Set build path")
 {
-    Asset::BuilContentMethod buildContentMethod = {};
+    Asset::BuildContentMethod buildContentMethod = {};
 
     std::string path = "path/test/";
 

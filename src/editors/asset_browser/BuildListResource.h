@@ -2,6 +2,7 @@
 #include "../../engine/resources/ResourceContentIntegration.h"
 #include "content_build/BuildContentMethod.h"
 #include <list>
+#include <map>
 #include <string>
 
 namespace Asset
@@ -19,13 +20,21 @@ namespace Asset
         private:
             std::string _buildPath;
             std::list<AssetBuildSettings> _assets = {};
+            std::map<std::string, BuildContentMethod> _buildMethodsByType = {};
 
         public:
+            void SetBuidlPath(std::string path);
+            std::string GetBuildPath();
+
             void AddAsset(AssetBuildSettings asset);
             bool HasAsset(AssetBuildSettings asset);
             bool HasAssetId(std::string id);
             void RemoveAsset(std::string id);
 
+            void AddTypeBuild(std::string type, BuildContentMethod buildMethod);
+            bool HasTypeBuild(std::string type);
+
             void BuildAllAssets();
+            void BuildAsset(std::string id);
     };
 } // namespace Asset

@@ -59,6 +59,7 @@ add_executable(
   ${asset_browser_sources}
   "tests/content_build/BuildContentMethodTest.cpp"
   "tests/content_build/CopyFileBuildContentIntegrationTest.cpp"
+    "tests/BuildListResource.cpp"
   )
 
 target_link_libraries(asset_browser_tests PRIVATE Catch2::Catch2WithMain umbrella core)

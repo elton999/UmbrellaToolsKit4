@@ -12,7 +12,6 @@ namespace Asset
             std::string Id;
             std::string Path;
             std::string BuildPath;
-            BuildContentMethod BuildMethod;
     };
 
     class BuildListResource : Umbrella::ResourceContentIntegration
@@ -20,7 +19,7 @@ namespace Asset
         private:
             std::string _buildPath;
             std::list<AssetBuildSettings> _assets = {};
-            std::map<std::string, BuildContentMethod> _buildMethodsByType = {};
+            std::map<std::string, Asset::BuildContentMethod*> _buildMethodsByType = {};
 
         public:
             void SetBuidlPath(std::string path);
@@ -31,8 +30,9 @@ namespace Asset
             bool HasAssetId(std::string id);
             void RemoveAsset(std::string id);
 
-            void AddTypeBuild(std::string type, BuildContentMethod buildMethod);
+            void AddTypeBuild(std::string type, Asset::BuildContentMethod* buildMethod);
             bool HasTypeBuild(std::string type);
+            Asset::BuildContentMethod* GetTypeBuild(std::string type);
 
             void BuildAllAssets();
             void BuildAsset(std::string id);

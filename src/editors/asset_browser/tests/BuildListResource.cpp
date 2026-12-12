@@ -37,8 +37,11 @@ TEST_CASE("build by type")
     TxtBuildTest txtBuild = {};
     JsonBuildTest jsonBuild = {};
 
-    listResource.AddTypeBuild("txt", txtBuild);
-    listResource.AddTypeBuild("json", jsonBuild);
+    listResource.AddTypeBuild("txt", &txtBuild);
+    listResource.AddTypeBuild("json", &jsonBuild);
+
+    listResource.AddAsset(assetSettingsTxt);
+    listResource.AddAsset(assetSettingsJson);
 
     listResource.BuildAllAssets();
 
@@ -57,11 +60,11 @@ TEST_CASE("build path")
     Asset::BuildListResource listResource = {};
     std::string path = "path/contente/";
 
-    REQUIRE(listResource.GetBuildPath().empty() == 0);
+    REQUIRE(listResource.GetBuildPath().empty());
 
     listResource.SetBuidlPath(path);
 
-    REQUIRE(listResource.GetBuildPath().compare(path));
+    REQUIRE(listResource.GetBuildPath().compare(path) == 0);
 }
 
 TEST_CASE("add build content method")
@@ -71,7 +74,7 @@ TEST_CASE("add build content method")
 
     REQUIRE_FALSE(listResource.HasTypeBuild("txt"));
 
-    listResource.AddTypeBuild("txt", buildMethod);
+    listResource.AddTypeBuild("txt", &buildMethod);
 
     REQUIRE(listResource.HasTypeBuild("txt"));
 }

@@ -33,6 +33,7 @@ target_sources(core PRIVATE
 "io/input/InputKeys.h"
 "io/input/IInputIntegration.h"
 "platform/input/GlfwInputIntegration.h"
+"Utils.cpp"
 )
 
 target_include_directories(core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/")

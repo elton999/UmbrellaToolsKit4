@@ -22,6 +22,9 @@ namespace Asset
             std::map<std::string, Asset::BuildContentMethod*> _buildMethodsByType = {};
 
         public:
+            void Load(std::string path) override;
+            void Unload() override;
+
             void SetBuidlPath(std::string path);
             std::string GetBuildPath();
 
@@ -29,6 +32,7 @@ namespace Asset
             bool HasAsset(AssetBuildSettings asset);
             bool HasAssetId(std::string id);
             void RemoveAsset(std::string id);
+            AssetBuildSettings GetAssetById(std::string id);
 
             void AddTypeBuild(std::string type, Asset::BuildContentMethod* buildMethod);
             bool HasTypeBuild(std::string type);

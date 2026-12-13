@@ -1,5 +1,6 @@
 
 #include "../BuildListResource.h"
+#include "../../../engine/core/platform/FileSystem.h"
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 
@@ -104,4 +105,39 @@ TEST_CASE("add asset method")
     REQUIRE_FALSE(listResource.HasAssetId("1"));
     REQUIRE(listResource.HasAssetId("2"));
     REQUIRE(listResource.HasAsset(assetSettings2));
+};
+
+TEST_CASE("Load build list resource")
+{
+    Asset::BuildListResource listResource = {};
+    std::string path1 = "content/test.txt";
+    std::string path1Build = "build/test.txt";
+
+    std::string path2 = "content/test.json";
+    std::string path2Build = "build/test.json";
+
+    Umbrella::FileSystem::Write("Testing/content.rl",
+                                "Testing/\n"
+                                "12\n"
+                                "content/test.txt\n"
+                                "build/test.txt\n"
+                                "34\n"
+                                "content/test.json\n"
+                                "build/test.json\n");
+
+    TxtBuildTest txtBuild = {};
+    JsonBuildTest jsonBuild = {};
+
+    listResource.AddTypeBuild("txt", &txtBuild);
+    listResource.AddTypeBuild("json", &jsonBuild);
+
+    listResource.Load("Testing/content.rl");
+
+    REQUIRE(listResource.HasAssetId("12"));
+    REQUIRE(listResource.HasAssetId("34"));
+
+    REQUIRE(listResource.GetAssetById("12").Path.compare(path1) == 0);
+    REQUIRE(listResource.GetAssetById("34").BuildPath.compare(path1Build) == 0);
+
+    REQUIRE(listResource.GetBuildPath().compare("Testing/") == 0);
 };

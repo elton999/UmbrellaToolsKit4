@@ -3,6 +3,17 @@
 #include "../../engine/core/debug/Log.h"
 #include "content_build/BuildContentMethod.h"
 
+void Asset::BuildListResource::Load(std::string path)
+{
+}
+
+void Asset::BuildListResource::Unload()
+{
+    SetBuidlPath("");
+    _assets.clear();
+    _buildMethodsByType.clear();
+}
+
 void Asset::BuildListResource::SetBuidlPath(std::string path)
 {
     _buildPath = path;
@@ -37,6 +48,19 @@ bool Asset::BuildListResource::HasAssetId(std::string id)
     }
 
     return false;
+}
+
+Asset::AssetBuildSettings Asset::BuildListResource::GetAssetById(std::string id)
+{
+    for (auto item : _assets)
+    {
+        if (item.Id.compare(id) == 0)
+        {
+            return item;
+        }
+    }
+
+    return {};
 }
 
 void Asset::BuildListResource::RemoveAsset(std::string id)
@@ -86,10 +110,12 @@ Asset::BuildContentMethod* Asset::BuildListResource::GetTypeBuild(std::string ty
 
 void Asset::BuildListResource::BuildAllAssets()
 {
+    Log::Msg("building...");
     for (auto item : _assets)
     {
         BuildAsset(item.Id);
     }
+    Log::Msg("Build done");
 }
 
 void Asset::BuildListResource::BuildAsset(std::string id)
@@ -106,7 +132,7 @@ void Asset::BuildListResource::BuildAsset(std::string id)
                 return;
 
             std::string type = fileType.back();
-            Log::Msg(type);
+            Log::Msg(item.Path);
 
             Asset::BuildContentMethod* buildMehtod = GetTypeBuild(type);
             buildMehtod->SetBuildPath(item.Path);

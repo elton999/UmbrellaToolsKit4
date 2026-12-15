@@ -1,12 +1,12 @@
 #include <iostream>
 #include <istream>
-#include <list>
 #include <sstream>
 #include <string>
+#include <vector>
 
-std::list<std::string> utils_splitString(std::string value, std::string delim)
+std::vector<std::string> utils_splitString(std::string value, std::string delim)
 {
-    std::list<std::string> result = {};
+    std::vector<std::string> result = {};
     std::stringstream ss(value);
     std::string token;
     char delim_char = *delim.c_str();

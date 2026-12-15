@@ -137,7 +137,7 @@ TEST_CASE("Load build list resource")
     REQUIRE(listResource.HasAssetId("34"));
 
     REQUIRE(listResource.GetAssetById("12").Path.compare(path1) == 0);
-    REQUIRE(listResource.GetAssetById("34").BuildPath.compare(path1Build) == 0);
+    REQUIRE(listResource.GetAssetById("34").BuildPath.compare(path2Build) == 0);
 
     REQUIRE(listResource.GetBuildPath().compare("Testing/") == 0);
 };

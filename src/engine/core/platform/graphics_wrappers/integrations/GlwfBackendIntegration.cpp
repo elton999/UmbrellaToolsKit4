@@ -55,12 +55,6 @@ void Umbrella::GLWF_BackendIntegration::Update()
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
-
-    ImGui::Render();
-    glfwPollEvents();
-    int display_w, display_h;
-    glfwGetFramebufferSize(_window, &display_w, &display_h);
-    glViewport(0, 0, display_w, display_h);
 }
 
 void Umbrella::GLWF_BackendIntegration::Close()
@@ -94,6 +88,11 @@ float Umbrella::GLWF_BackendIntegration::GetTime()
 
 void Umbrella::GLWF_BackendIntegration::ClearScreen()
 {
+    ImGui::Render();
+    glfwPollEvents();
+    int display_w, display_h;
+    glfwGetFramebufferSize(_window, &display_w, &display_h);
+    glViewport(0, 0, display_w, display_h);
     glClearColor(0.45f, 0.55f, 0.60f, 1.00f);
     glClear(GL_COLOR_BUFFER_BIT);
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

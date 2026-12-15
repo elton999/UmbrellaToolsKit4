@@ -1,10 +1,35 @@
 #include "BuildListResource.h"
 #include "../../engine/core/Utils.cpp"
 #include "../../engine/core/debug/Log.h"
+#include "../../engine/core/platform/FileSystem.h"
 #include "content_build/BuildContentMethod.h"
+#include <vector>
 
 void Asset::BuildListResource::Load(std::string path)
 {
+    if (!Umbrella::FileSystem::HasPath(path))
+        return;
+
+    std::string content = Umbrella::FileSystem::Read(path);
+
+    std::vector<std::string> lines = utils_splitString(content, "\n");
+
+    for (int lineIndex = 0; lineIndex < lines.size(); lineIndex++)
+    {
+        if (lineIndex == 0)
+        {
+            SetBuidlPath(lines[lineIndex]);
+        }
+        else
+        {
+            std::string id = lines[lineIndex];
+            std::string assetPath = lines[lineIndex + 1];
+            std::string assetBuildPath = lines[lineIndex + 2];
+
+            AddAsset({id, assetPath, assetBuildPath});
+            lineIndex += 2;
+        }
+    }
 }
 
 void Asset::BuildListResource::Unload()
@@ -127,7 +152,7 @@ void Asset::BuildListResource::BuildAsset(std::string id)
     {
         if (item.Id.compare(id) == 0)
         {
-            std::list<std::string> fileType = utils_splitString(item.Path, ".");
+            std::vector<std::string> fileType = utils_splitString(item.Path, ".");
             if (fileType.size() != 2)
                 return;
 

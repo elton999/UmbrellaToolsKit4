@@ -7,6 +7,9 @@ namespace Asset
 {
     class BrowserAssetWindow : public Umbrella::IRenderComponent
     {
+        private:
+            int _selectableItem = -1;
+
         public:
             BrowserAssetWindow(std::string gameObjectId, Umbrella::Scene* scene, std::string componentId)
                 : Umbrella::IRenderComponent(gameObjectId, scene, componentId)
@@ -27,26 +30,74 @@ namespace Asset
                     ImGui::DockBuilderAddNode(dockspace_id, ImGuiDockNodeFlags_DockSpace);
                     ImGui::DockBuilderSetNodeSize(dockspace_id, viewport->Size);
                     ImGuiID dock_id_main = dockspace_id;
-                    ImGuiID dock_id_left = 0;
-                    ImGuiID dock_id_left_top = 0;
-                    ImGuiID dock_id_left_bottom = 0;
-                    dock_id_left = ImGui::DockBuilderSplitNode(dock_id_main, ImGuiDir_Left, 0.3f, &dock_id_left, &dock_id_main);
-                    dock_id_left_top = ImGui::DockBuilderSplitNode(dock_id_left, ImGuiDir_Up, 0.5f, &dock_id_left_top, &dock_id_left_bottom);
 
-                    ImGui::DockBuilderDockWindow("Game", dock_id_main);
-                    ImGui::DockBuilderDockWindow("Properties", dock_id_left_top);
-                    ImGui::DockBuilderDockWindow("Scene", dock_id_left_bottom);
+                    ImGui::DockBuilderDockWindow("Asset Browser", dock_id_main);
                     ImGui::DockBuilderFinish(dockspace_id);
                 }
+
                 ImGui::DockSpaceOverViewport(dockspace_id, ImGui::GetMainViewport(), ImGuiDockNodeFlags_PassthruCentralNode);
 
-                ImGui::Begin("Game");
-                ImGui::End();
+                ImGui::Begin("Asset Browser");
+                {
+                    if (ImGui::Button("Root"))
+                    {
+                    }
+                    ImGui::SameLine();
+                    if (ImGui::Button("Build"))
+                    {
+                    }
+                    ImGui::SameLine();
+                    if (ImGui::Button("Scan New Items"))
+                    {
+                    }
+                    ImGui::Text("Content > Game");
+                    ImGui::BeginTable("table asset browser", 3, ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersOuter);
+                    {
+                        ImGui::TableNextRow();
+                        ImGui::TableNextColumn();
+                        if (ImGui::Selectable("..", _selectableItem == 0, ImGuiSelectableFlags_SpanAllColumns))
+                        {
+                            _selectableItem = 0;
+                        }
+                        ImGui::TableNextColumn();
+                        ImGui::Text(" ");
 
-                ImGui::Begin("Properties");
-                ImGui::End();
+                        ImGui::TableNextRow();
+                        ImGui::TableNextColumn();
+                        if (ImGui::Selectable("sprites/", _selectableItem == 1, ImGuiSelectableFlags_SpanAllColumns))
+                        {
+                            _selectableItem = 1;
+                        }
+                        ImGui::TableNextColumn();
+                        ImGui::Text("FOLDER");
 
-                ImGui::Begin("Scene");
+                        ImGui::TableNextRow();
+                        ImGui::TableNextColumn();
+                        if (ImGui::Selectable("levels/", _selectableItem == 2, ImGuiSelectableFlags_SpanAllColumns))
+                        {
+                            _selectableItem = 2;
+                        }
+                        ImGui::TableNextColumn();
+                        ImGui::Text("FOLDER");
+
+                        ImGui::TableNextRow();
+                        ImGui::TableNextColumn();
+
+                        if (ImGui::Selectable("sounds/", _selectableItem == 3, ImGuiSelectableFlags_SpanAllColumns))
+                        {
+                            _selectableItem = 3;
+                        }
+                        ImGui::TableNextColumn();
+                        ImGui::Text("FOLDER");
+
+                        ImGui::TableNextRow();
+                        ImGui::TableNextColumn();
+                        ImGui::Text("player.png");
+                        ImGui::TableNextColumn();
+                        ImGui::Text("PNG");
+                    }
+                    ImGui::EndTable();
+                }
                 ImGui::End();
             }
     };

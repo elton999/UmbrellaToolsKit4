@@ -1,6 +1,7 @@
 #include "CopyFileBuildContentIntegration.h"
 #include <filesystem>
 #include <fstream>
+#include <boost/filesystem.hpp>
 
 void Asset::CopyFileBuildContentIntegration::Build(std::string path)
 {
@@ -8,11 +9,11 @@ void Asset::CopyFileBuildContentIntegration::Build(std::string path)
     {
         return;
     }
-    std::filesystem::path pathFile = path;
-
+    boost::filesystem::path pathFile = path;
+    
     if (pathFile.has_parent_path())
     {
-        std::filesystem::create_directories(pathFile.parent_path());
+        boost::filesystem::create_directories(pathFile.parent_path());
     }
 
     std::ifstream from(GetBuildPath(), std::ios::binary);

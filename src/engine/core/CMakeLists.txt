@@ -50,3 +50,8 @@ else()
 endif()
 
 target_compile_definitions(core PUBLIC PROJECT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../../")
+if(WIN32)
+  target_compile_definitions(core PUBLIC PLATAFORM_OS_WIN)
+else()
+  target_compile_definitions(core PUBLIC PLATAFORM_OS_LINUX)
+endif()

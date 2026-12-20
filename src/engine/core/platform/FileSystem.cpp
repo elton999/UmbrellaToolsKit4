@@ -2,6 +2,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <sys/stat.h>
 
 std::string Umbrella::FileSystem::Read(std::string path)
 {
@@ -41,7 +42,9 @@ void Umbrella::FileSystem::Write(std::string path, std::string content)
 
 bool Umbrella::FileSystem::HasPath(std::string path)
 {
-    std::filesystem::path filePath = path;
+    const char* file = path.c_str();
 
-    return std::filesystem::exists(filePath);
+    struct stat sb;
+
+    return stat(file, &sb) == 0 && !(sb.st_mode & S_IFDIR);
 }

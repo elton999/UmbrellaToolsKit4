@@ -11,7 +11,7 @@ namespace Umbrella
             virtual void Unload() {}
             virtual ResourceContentIntegration* NewInstance()
             {
-                decltype(this) result;
+                decltype(this) result{};
                 return result;
             }
     };

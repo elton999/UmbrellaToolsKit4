@@ -34,6 +34,7 @@ target_sources(core PRIVATE
 "io/input/IInputIntegration.h"
 "platform/input/GlfwInputIntegration.h"
 "Utils.cpp"
+"config/ResourcesConfig.cpp"
 )
 
 target_include_directories(core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/")
@@ -47,3 +48,5 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
 else()
   target_compile_definitions(core PRIVATE BUILD_RELEASE)
 endif()
+
+target_compile_definitions(core PUBLIC PROJECT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../../")

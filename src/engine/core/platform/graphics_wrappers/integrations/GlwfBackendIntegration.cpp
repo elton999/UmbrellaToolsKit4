@@ -4,7 +4,10 @@
 #include "imgui.h"
 
 void Umbrella::GLWF_BackendIntegration::Init()
-{
+{ 
+    if (_window != nullptr)
+        return;
+
     if (!glfwInit())
         return;
 
@@ -23,6 +26,7 @@ void Umbrella::GLWF_BackendIntegration::Init()
         glfwTerminate();
         return;
     }
+
     glfwMakeContextCurrent(_window);
     glfwSwapInterval(1); // Enable vsync
     Log::Msg("int game");
@@ -52,6 +56,7 @@ void Umbrella::GLWF_BackendIntegration::Init()
 
 void Umbrella::GLWF_BackendIntegration::Update()
 {
+    glfwPollEvents();
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
@@ -64,6 +69,7 @@ void Umbrella::GLWF_BackendIntegration::Close()
     ImGui::DestroyContext();
 
     glfwDestroyWindow(_window);
+    _window = nullptr;
     glfwTerminate();
 }
 
@@ -89,7 +95,6 @@ float Umbrella::GLWF_BackendIntegration::GetTime()
 void Umbrella::GLWF_BackendIntegration::ClearScreen()
 {
     ImGui::Render();
-    glfwPollEvents();
     int display_w, display_h;
     glfwGetFramebufferSize(_window, &display_w, &display_h);
     glViewport(0, 0, display_w, display_h);

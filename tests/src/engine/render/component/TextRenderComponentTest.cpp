@@ -20,6 +20,7 @@ TEST_CASE("Check size methods", "[SetFontSize]")
     textComponent->SetFontSize(2.0);
 
     REQUIRE(textComponent->GetFontSize() == 2.0);
+    root.ShutDown();
 }
 
 TEST_CASE("Check set font resource ", "[SetResource]")
@@ -46,4 +47,5 @@ TEST_CASE("Check set font resource ", "[SetResource]")
     textComponent->SetText("hello world");
 
     REQUIRE(textComponent->HasText());
+    root.ShutDown();
 }

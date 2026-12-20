@@ -1,9 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 
-#include "../../../../src/engine/render/Mesh.h"
 #include "../../../../src/engine/core/RenderWindow.h"
 #include "../../../../src/engine/core/platform/graphics_wrappers/integrations/GlwfBackendIntegration.h"
+#include "../../../../src/engine/render/Mesh.h"
 
 TEST_CASE("Check if the Mesh is loaded", "[Load(vertices)]")
 {
@@ -12,15 +12,15 @@ TEST_CASE("Check if the Mesh is loaded", "[Load(vertices)]")
     renderWindow.StartUp();
 
     std::vector<glm::vec3> square =
-    {
-        glm::vec3{0.0f, 1.0f, 0.0f},
-        glm::vec3{1.0f, 1.0f, 0.0f},
-        glm::vec3{0.0f, 0.0f, 0.0f},
+        {
+            glm::vec3{0.0f, 1.0f, 0.0f},
+            glm::vec3{1.0f, 1.0f, 0.0f},
+            glm::vec3{0.0f, 0.0f, 0.0f},
 
-        glm::vec3{1.0f, 1.0f, 0.0f},
-        glm::vec3{1.0f, 0.0f, 0.0f},
-        glm::vec3{0.0f, 0.0f, 0.0f},
-    };
+            glm::vec3{1.0f, 1.0f, 0.0f},
+            glm::vec3{1.0f, 0.0f, 0.0f},
+            glm::vec3{0.0f, 0.0f, 0.0f},
+        };
 
     Umbrella::Mesh mesh = {};
 
@@ -33,8 +33,8 @@ TEST_CASE("Check if the Mesh is loaded", "[Load(vertices)]")
     REQUIRE(mesh.GetVerticesCount() == 6);
     REQUIRE(mesh.GetVerticesColorsCount() == 0);
     REQUIRE(mesh.GetTexCoordsCount() == 0);
+    renderWindow.ShutDown();
 }
-
 
 TEST_CASE("Check if the Mesh is loaded", "[Load(vertices, vertices colors, tex coord)]")
 {
@@ -43,37 +43,37 @@ TEST_CASE("Check if the Mesh is loaded", "[Load(vertices, vertices colors, tex c
     renderWindow.StartUp();
 
     std::vector<glm::vec3> square =
-    {
-        glm::vec3{0.0f, 1.0f, 0.0f},
-        glm::vec3{1.0f, 1.0f, 0.0f},
-        glm::vec3{0.0f, 0.0f, 0.0f},
+        {
+            glm::vec3{0.0f, 1.0f, 0.0f},
+            glm::vec3{1.0f, 1.0f, 0.0f},
+            glm::vec3{0.0f, 0.0f, 0.0f},
 
-        glm::vec3{1.0f, 1.0f, 0.0f},
-        glm::vec3{1.0f, 0.0f, 0.0f},
-        glm::vec3{0.0f, 0.0f, 0.0f},
-    };
+            glm::vec3{1.0f, 1.0f, 0.0f},
+            glm::vec3{1.0f, 0.0f, 0.0f},
+            glm::vec3{0.0f, 0.0f, 0.0f},
+        };
 
     std::vector<glm::vec2> texCoords =
-    {
-        glm::vec2{0.0f, 1.0f},
-        glm::vec2{1.0f, 1.0f},
-        glm::vec2{0.0f, 0.0f},
+        {
+            glm::vec2{0.0f, 1.0f},
+            glm::vec2{1.0f, 1.0f},
+            glm::vec2{0.0f, 0.0f},
 
-        glm::vec2{1.0f, 1.0f},
-        glm::vec2{1.0f, 0.0f},
-        glm::vec2{0.0f, 0.0f},
-    };
+            glm::vec2{1.0f, 1.0f},
+            glm::vec2{1.0f, 0.0f},
+            glm::vec2{0.0f, 0.0f},
+        };
 
     std::vector<glm::vec3> colors =
-    {
-        glm::vec3{1.0f, 0.0f, 0.0f},
-        glm::vec3{0.0f, 1.0f, 0.0f},
-        glm::vec3{0.0f, 0.0f, 1.0f},
+        {
+            glm::vec3{1.0f, 0.0f, 0.0f},
+            glm::vec3{0.0f, 1.0f, 0.0f},
+            glm::vec3{0.0f, 0.0f, 1.0f},
 
-        glm::vec3{1.0f, 1.0f, 0.0f},
-        glm::vec3{0.0f, 1.0f, 1.0f},
-        glm::vec3{1.0f, 0.0f, 1.0f},
-    };
+            glm::vec3{1.0f, 1.0f, 0.0f},
+            glm::vec3{0.0f, 1.0f, 1.0f},
+            glm::vec3{1.0f, 0.0f, 1.0f},
+        };
 
     Umbrella::Mesh mesh = {};
 
@@ -86,4 +86,5 @@ TEST_CASE("Check if the Mesh is loaded", "[Load(vertices, vertices colors, tex c
     REQUIRE(mesh.GetVerticesCount() == 6);
     REQUIRE(mesh.GetVerticesColorsCount() == 6);
     REQUIRE(mesh.GetTexCoordsCount() == 6);
+    renderWindow.ShutDown();
 }

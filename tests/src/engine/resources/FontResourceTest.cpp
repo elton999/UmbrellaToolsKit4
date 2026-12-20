@@ -17,6 +17,7 @@ TEST_CASE("Check font load", "[HasContent][resource != null]")
     root.ResourceManager->Unload(path);
 
     REQUIRE_FALSE(font->HasLoaded());
+    root.ShutDown();
 }
 
 TEST_CASE("Try to load a invalid font")
@@ -28,4 +29,5 @@ TEST_CASE("Try to load a invalid font")
     Umbrella::FontResource* font = root.ResourceManager->Load<Umbrella::FontResource>(path);
 
     REQUIRE_FALSE(font->HasLoaded());
+    root.ShutDown();
 }

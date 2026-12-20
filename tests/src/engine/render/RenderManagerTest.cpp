@@ -1,23 +1,25 @@
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 
-#include "../../../../src/engine/render/Mesh.h"
-#include "../../../../src/engine/render/Material.h"
-#include "../../../../src/engine/render/IRenderComponent.h"
-#include "../../../../src/engine/render/RenderManager.h"
-#include "../../../../src/engine/render/component/MeshRenderComponent.h"
+#include "../../../../src/engine/UmbrellaRoot.h"
 #include "../../../../src/engine/core/RenderWindow.h"
 #include "../../../../src/engine/core/platform/graphics_wrappers/integrations/GlwfBackendIntegration.h"
+#include "../../../../src/engine/render/IRenderComponent.h"
+#include "../../../../src/engine/render/Material.h"
+#include "../../../../src/engine/render/Mesh.h"
+#include "../../../../src/engine/render/RenderManager.h"
+#include "../../../../src/engine/render/component/MeshRenderComponent.h"
 #include "../../../../src/engine/scene/Scene.h"
-#include "../../../../src/engine/UmbrellaRoot.h"
 
 class RenderComponentTest : public Umbrella::IRenderComponent
 {
     public:
         int DrawCount = 0;
 
-        RenderComponentTest(std::string gameObjectId, Umbrella::Scene* scene, std::string componentId) : Umbrella::IRenderComponent(gameObjectId, scene, componentId)
-        {}
+        RenderComponentTest(std::string gameObjectId, Umbrella::Scene* scene, std::string componentId)
+            : Umbrella::IRenderComponent(gameObjectId, scene, componentId)
+        {
+        }
 
         void Draw() override
         {
@@ -36,20 +38,19 @@ TEST_CASE("add render component", "[AddRenderComponent(mesh)]")
     scene.AddGameObject(gameObject);
     Umbrella::MeshRenderComponent* meshRender = scene.AddComponent<Umbrella::MeshRenderComponent>(gameObject);
 
-    Umbrella::RenderManager renderManager = { root };
+    root->RenderManager->StartUp();
 
-    renderManager.StartUp();
+    REQUIRE_FALSE(root->RenderManager->HasComponent(meshRender));
 
-    REQUIRE_FALSE(renderManager.HasComponent(meshRender));
+    root->RenderManager->AddRenderComponent(meshRender);
 
-    renderManager.AddRenderComponent(meshRender);
+    REQUIRE(root->RenderManager->HasLayer("default"));
+    REQUIRE(root->RenderManager->HasComponent(meshRender));
 
-    REQUIRE(renderManager.HasLayer("default"));
-    REQUIRE(renderManager.HasComponent(meshRender));
+    root->RenderManager->RemoveRenderComponet(meshRender);
 
-    renderManager.RemoveRenderComponet(meshRender);
-
-    REQUIRE_FALSE(renderManager.HasComponent(meshRender));
+    REQUIRE_FALSE(root->RenderManager->HasComponent(meshRender));
+    root->ShutDown();
 }
 
 TEST_CASE("add render component with layer", "[AddRenderComponent(mesh, layer)]")
@@ -63,19 +64,17 @@ TEST_CASE("add render component with layer", "[AddRenderComponent(mesh, layer)]"
     scene.AddGameObject(gameObject);
     Umbrella::MeshRenderComponent* meshRender = scene.AddComponent<Umbrella::MeshRenderComponent>(gameObject);
 
-    Umbrella::RenderManager renderManager = { root };
-    renderManager.StartUp();
+    REQUIRE_FALSE(root->RenderManager->HasComponent(meshRender));
 
-    REQUIRE_FALSE(renderManager.HasComponent(meshRender));
+    root->RenderManager->AddRenderComponent(meshRender, "layer1");
 
-    renderManager.AddRenderComponent(meshRender, "layer1");
+    REQUIRE(root->RenderManager->GetComponentLayer(meshRender) == "layer1");
+    REQUIRE(root->RenderManager->HasComponent(meshRender));
 
-    REQUIRE(renderManager.GetComponentLayer(meshRender) == "layer1");
-    REQUIRE(renderManager.HasComponent(meshRender));
+    root->RenderManager->AddRenderComponent(meshRender);
 
-    renderManager.AddRenderComponent(meshRender);
-
-    REQUIRE(renderManager.GetComponentLayer(meshRender) == "layer1");
+    REQUIRE(root->RenderManager->GetComponentLayer(meshRender) == "layer1");
+    root->ShutDown();
 }
 
 TEST_CASE("add and remove render componet", "[destroy render component]")
@@ -100,6 +99,7 @@ TEST_CASE("add and remove render componet", "[destroy render component]")
 
     REQUIRE_FALSE(renderManager->HasComponent(meshRender1));
     REQUIRE_FALSE(renderManager->HasComponent(meshRender2));
+    root->ShutDown();
 }
 
 TEST_CASE("Draw render component behaviour", "[Run]")
@@ -135,4 +135,5 @@ TEST_CASE("Draw render component behaviour", "[Run]")
     root->RenderManager->Run();
 
     REQUIRE(renderComponent->DrawCount == 1);
+    root->ShutDown();
 }

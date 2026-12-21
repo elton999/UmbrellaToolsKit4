@@ -1,0 +1,36 @@
+#pragma once
+#include <list>
+#include <string>
+
+namespace Asset
+{
+    struct File
+    {
+            std::string Id;
+            std::string Name;
+            std::string Path;
+    };
+
+    struct FolderTree
+    {
+            FolderTree* ParentFolder;
+            std::list<FolderTree*> Folder;
+            std::list<File*> Files;
+    };
+
+    class AssetManager
+    {
+        private:
+            FolderTree* _directoryNavegation = {};
+            std::list<File*> _allFiles = {};
+
+        public:
+            void AddFile(File* file);
+            bool HasFile(std::string path);
+            bool HasFileById(std::string id);
+            void ScanPath(std::string path);
+            std::list<File*> GetAllFiles();
+            bool HasFolder(std::string path);
+            FolderTree* GetFolderTreeByPath(std::string path);
+    };
+} // namespace Asset

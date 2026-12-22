@@ -1,7 +1,6 @@
 #include "../../../engine/core/platform/FileSystem.h"
 #include "../../../engine/core/utils.h"
 #include "../AssetsManager.h"
-#include "Utils.h"
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 #include <vector>
@@ -11,6 +10,8 @@ TEST_CASE("Add File")
     Asset::AssetManager manager = {};
     Asset::File* newFile1 = new Asset::File{"1", "player.png", "sprites/character/player.png"};
     Asset::File* newFile2 = new Asset::File{"2", "hit.ogg", "songs/sfx/hit.ogg"};
+    Asset::File* newFile3 = new Asset::File{"3", "root.file", "root.file"};
+    Asset::File* npcFile = new Asset::File{"4", "npc.png", "sprites/character/npc.png"};
 
     REQUIRE(manager.GetAllFiles().size() == 0);
     REQUIRE_FALSE(manager.HasFile(newFile1->Path));
@@ -18,19 +19,33 @@ TEST_CASE("Add File")
 
     manager.AddFile(newFile1);
     manager.AddFile(newFile2);
+    manager.AddFile(newFile3);
+    manager.AddFile(npcFile);
 
     REQUIRE(manager.GetAllFiles().size() == 2);
 
     REQUIRE(manager.HasFile(newFile1->Path));
     REQUIRE(manager.HasFile(newFile2->Path));
+    REQUIRE(manager.HasFile(newFile3->Path));
+    REQUIRE(manager.HasFile(npcFile->Path));
 
     REQUIRE(manager.HasFileById(newFile1->Id));
     REQUIRE(manager.HasFileById(newFile2->Id));
+    REQUIRE(manager.HasFileById(newFile3->Id));
+    REQUIRE(manager.HasFileById(newFile3->Id));
 
     REQUIRE(manager.HasFolder("sprites/character/"));
 
     manager.RemoveFileById("1");
+    manager.RemoveFileById("3");
     REQUIRE_FALSE(manager.HasFileById("1"));
+    REQUIRE_FALSE(manager.HasFileById("3"));
+    REQUIRE(manager.HasFileById("4"));
+    REQUIRE(manager.HasFolder("sprites/character/"));
+    REQUIRE_FALSE(manager.GetFolderTreeByPath("")->Files.size() > 0);
+    manager.RemoveFileById("4");
+    REQUIRE_FALSE(manager.HasFileById("4"));
+    REQUIRE_FALSE(manager.HasFolder("sprites/character/"));
 }
 
 TEST_CASE("Folder Tree navegation")
@@ -92,6 +107,7 @@ TEST_CASE("test scanning a folder")
     Umbrella::FileSystem::Write("Testing/ContentTestScan/sprites/npc.png", "");
     Umbrella::FileSystem::Write("Testing/ContentTestScan/songs/sfx/hit.ogg", "");
     Umbrella::FileSystem::Write("Testing/ContentTestScan/songs/music/final.mp3", "");
+    Umbrella::FileSystem::Write("Testing/ContentTestScan/rootfile.root", "");
 
     Asset::AssetManager manager = {};
     manager.AddFile(newFile1);
@@ -106,4 +122,5 @@ TEST_CASE("test scanning a folder")
     REQUIRE(manager.HasFile("sprites/player.png"));
     REQUIRE(manager.HasFile("sprites/npc.png"));
     REQUIRE(manager.HasFile("songs/music/final.mp3"));
+    REQUIRE(manager.HasFile("rootFile.root"));
 }

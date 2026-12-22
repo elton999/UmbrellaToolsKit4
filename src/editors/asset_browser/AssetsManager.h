@@ -15,8 +15,9 @@ namespace Asset
     {
             std::string Name;
             FolderTree* ParentFolder;
-            std::list<FolderTree*> Folder;
-            std::list<File*> Files;
+            std::list<FolderTree*> Folder = {};
+            std::list<File*> Files = {};
+            bool Valid = false;
     };
 
     class AssetManager

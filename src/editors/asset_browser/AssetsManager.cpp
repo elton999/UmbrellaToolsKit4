@@ -32,7 +32,7 @@ bool Asset::AssetManager::HasFolder(std::string path)
     return false;
 }
 
-Asset::FolderTree* GetFolderTreeByPath(std::string path)
+Asset::FolderTree* Asset::AssetManager::GetFolderTreeByPath(std::string path)
 {
     return {};
 }

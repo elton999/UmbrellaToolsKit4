@@ -1,6 +1,7 @@
-#include "../../../engine/core/Utils.cpp"
 #include "../../../engine/core/platform/FileSystem.h"
+#include "../../../engine/core/utils.h"
 #include "../AssetsManager.h"
+#include "Utils.h"
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 #include <vector>
@@ -70,7 +71,7 @@ TEST_CASE("test GetContentList method")
     manager.AddFile(newFile3);
 
     std::string content = manager.GetContentList();
-    std::vector<std::string> contentVector = utils_splitString(content, "/n");
+    std::vector<std::string> contentVector = Umbrella::Utils_SplitString(content, "/n");
 
     REQUIRE(contentVector.size() == 6);
 

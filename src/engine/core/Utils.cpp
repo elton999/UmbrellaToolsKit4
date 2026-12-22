@@ -1,8 +1,7 @@
+#include "Utils.h"
 #include <sstream>
-#include <string>
-#include <vector>
 
-std::vector<std::string> utils_splitString(std::string value, std::string delim)
+std::vector<std::string> Umbrella::Utils_SplitString(std::string value, std::string delim)
 {
     std::vector<std::string> result = {};
     std::stringstream ss(value);

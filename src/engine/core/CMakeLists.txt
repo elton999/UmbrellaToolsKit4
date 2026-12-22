@@ -33,6 +33,7 @@ target_sources(core PRIVATE
 "io/input/InputKeys.h"
 "io/input/IInputIntegration.h"
 "platform/input/GlfwInputIntegration.h"
+"Utils.h"
 "Utils.cpp"
 "config/ResourcesConfig.cpp"
 )

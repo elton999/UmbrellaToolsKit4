@@ -1,5 +1,5 @@
 #include "BuildListResource.h"
-#include "../../engine/core/Utils.cpp"
+#include "../../engine/core/Utils.h"
 #include "../../engine/core/debug/Log.h"
 #include "../../engine/core/platform/FileSystem.h"
 #include "content_build/BuildContentMethod.h"
@@ -12,7 +12,7 @@ void Asset::BuildListResource::Load(std::string path)
 
     std::string content = Umbrella::FileSystem::Read(path);
 
-    std::vector<std::string> lines = utils_splitString(content, "\n");
+    std::vector<std::string> lines = Umbrella::Utils_SplitString(content, "\n");
 
     for (int lineIndex = 0; lineIndex < lines.size(); lineIndex++)
     {
@@ -152,7 +152,7 @@ void Asset::BuildListResource::BuildAsset(std::string id)
     {
         if (item.Id.compare(id) == 0)
         {
-            std::vector<std::string> fileType = utils_splitString(item.Path, ".");
+            std::vector<std::string> fileType = Umbrella::Utils_SplitString(item.Path, ".");
             if (fileType.size() != 2)
                 return;
 

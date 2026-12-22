@@ -1,7 +1,7 @@
 #include "CopyFileBuildContentIntegration.h"
+#include <boost/filesystem.hpp>
 #include <filesystem>
 #include <fstream>
-#include <boost/filesystem.hpp>
 
 void Asset::CopyFileBuildContentIntegration::Build(std::string path)
 {
@@ -10,7 +10,7 @@ void Asset::CopyFileBuildContentIntegration::Build(std::string path)
         return;
     }
     boost::filesystem::path pathFile = path;
-    
+
     if (pathFile.has_parent_path())
     {
         boost::filesystem::create_directories(pathFile.parent_path());

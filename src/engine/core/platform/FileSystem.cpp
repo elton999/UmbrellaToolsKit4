@@ -1,7 +1,6 @@
 #include "FileSystem.h"
-#include <filesystem>
+#include <boost/filesystem.hpp>
 #include <fstream>
-#include <iostream>
 #include <sys/stat.h>
 
 std::string Umbrella::FileSystem::Read(std::string path)
@@ -33,6 +32,13 @@ std::string Umbrella::FileSystem::Read(std::string path)
 
 void Umbrella::FileSystem::Write(std::string path, std::string content)
 {
+    boost::filesystem::path pathFile = path;
+
+    if (pathFile.has_parent_path())
+    {
+        boost::filesystem::create_directories(pathFile.parent_path());
+    }
+
     std::ofstream File(path);
 
     File << content;

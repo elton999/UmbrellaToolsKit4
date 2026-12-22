@@ -16,8 +16,8 @@ set(asset_browser_sources
 "BuildListResource.h"
 "BuildListResource.cpp"
 "BrowserAssetWindow.h"
-"AssetManager.h"
-"AssetManager.cpp"
+"AssetsManager.h"
+"AssetsManager.cpp"
 )
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
@@ -63,6 +63,7 @@ add_executable(
   "tests/content_build/BuildContentMethodTest.cpp"
   "tests/content_build/CopyFileBuildContentIntegrationTest.cpp"
   "tests/BuildListResource.cpp"
+  "tests/AssetManagerTest.cpp"
   )
 
 target_link_libraries(asset_browser_tests PRIVATE Catch2::Catch2WithMain umbrella core)

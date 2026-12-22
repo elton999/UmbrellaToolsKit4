@@ -14,6 +14,10 @@ bool Asset::AssetManager::HasFileById(std::string id)
     return false;
 }
 
+void Asset::AssetManager::RemoveFileById(std::string id)
+{
+}
+
 void Asset::AssetManager::ScanPath(std::string path)
 {
 }
@@ -31,4 +35,9 @@ bool Asset::AssetManager::HasFolder(std::string path)
 Asset::FolderTree* GetFolderTreeByPath(std::string path)
 {
     return {};
+}
+
+std::string Asset::AssetManager::GetContentList()
+{
+    return "";
 }

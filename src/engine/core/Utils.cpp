@@ -10,7 +10,10 @@ std::vector<std::string> Umbrella::Utils_SplitString(std::string value, std::str
 
     while (std::getline(ss, token, delim_char))
     {
-        result.push_back(token);
+        if (!token.empty() && token.compare("") != 0)
+        {
+            result.push_back(token);
+        }
     }
 
     return result;

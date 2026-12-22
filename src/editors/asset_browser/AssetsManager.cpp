@@ -2,6 +2,7 @@
 #include "../../engine/core/Utils.h"
 #include "../../engine/core/debug/Log.h"
 #include <list>
+#include <set>
 #include <vector>
 
 void Asset::AssetManager::AddFile(Asset::File* file)
@@ -58,16 +59,6 @@ void Asset::AssetManager::RemoveFileById(std::string id)
         return;
 
     _allFiles.remove(file);
-
-    Asset::FolderTree* folderTree = _directoryNavegation;
-
-    std::vector<std::string> pathWithoutFile = Umbrella::Utils_SplitString(file->Path, file->Name);
-
-    auto folder = GetFolderTreeByPath(pathWithoutFile[0]);
-    if (folder->Valid)
-    {
-        folder->Files.remove(file);
-    }
 }
 
 void Asset::AssetManager::ScanPath(std::string path)
@@ -81,50 +72,61 @@ std::list<Asset::File*> Asset::AssetManager::GetAllFiles()
 
 bool Asset::AssetManager::HasFolder(std::string path)
 {
-    Asset::FolderTree* folder = GetFolderTreeByPath(path);
-    return folder->Valid;
+    return GetAllFilesFromPath(path).size() > 0;
 }
 
-Asset::FolderTree* Asset::AssetManager::GetFolderTreeByPath(std::string path)
+std::vector<std::string> Asset::AssetManager::GetAllFilesFromPath(std::string path)
 {
-    bool hasFoundFolder = false;
-    int tryCount = 0;
-    int maxTry = 500;
-    int pathIndex = 0;
-    Asset::FolderTree* folderTree = _directoryNavegation;
+    std::set<std::string> result = {};
 
-    std::vector<std::string> pathByfolders = Umbrella::Utils_SplitString(path, "/");
-
-    while (!hasFoundFolder)
+    if (path.compare("") == 0)
     {
-        if (pathIndex >= pathByfolders.size() - 1)
+        for (auto file : _allFiles)
         {
-            hasFoundFolder = true;
-            return folderTree;
+            std::vector<std::string> folders = Umbrella::Utils_SplitString(file->Path, "/");
+            result.insert(folders[0]);
         }
+        return {result.begin(), result.end()};
+    }
 
-        std::string folderName = pathByfolders[pathIndex];
-        for (Asset::FolderTree* folder : folderTree->Folder)
+    std::vector<std::string> foldersTofind = Umbrella::Utils_SplitString(path, "/");
+
+    for (auto file : _allFiles)
+    {
+        std::vector<std::string> folders = Umbrella::Utils_SplitString(file->Path, "/");
+        if (folders.size() > foldersTofind.size())
         {
-            if (folder->Name.compare(folderName) == 0)
+            for (int folderIndex = 0; folderIndex < foldersTofind.size(); folderIndex++)
             {
-                folderTree = folder;
+                std::string correntFolder = folders[folderIndex];
+                std::string folderToFind = foldersTofind[folderIndex];
+
+                if (correntFolder.compare(folderToFind) != 0)
+                {
+                    break;
+                }
+
+                if (folderIndex == foldersTofind.size() - 1)
+                {
+                    result.insert(folders[folderIndex + 1]);
+                }
             }
-        }
-        // try avoid infite loop; so anoying
-        tryCount++;
-        if (tryCount >= maxTry)
-        {
-            Log::MsgError("path not found");
-            hasFoundFolder = true;
-            return {};
         }
     }
 
-    return {};
+    return {result.begin(), result.end()};
 }
 
 std::string Asset::AssetManager::GetContentList()
 {
-    return "";
+    std::string result;
+    for (auto item : _allFiles)
+    {
+        result += item->Id;
+        result += "\n";
+        result += item->Path;
+        result += "\n";
+    }
+    Log::Msg(result);
+    return result;
 }

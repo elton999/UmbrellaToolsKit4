@@ -1,6 +1,7 @@
 #pragma once
 #include <list>
 #include <string>
+#include <vector>
 
 namespace Asset
 {
@@ -11,19 +12,9 @@ namespace Asset
             std::string Path;
     };
 
-    struct FolderTree
-    {
-            std::string Name;
-            FolderTree* ParentFolder;
-            std::list<FolderTree*> Folder = {};
-            std::list<File*> Files = {};
-            bool Valid = false;
-    };
-
     class AssetManager
     {
         private:
-            FolderTree* _directoryNavegation = {};
             std::list<File*> _allFiles = {};
 
         public:
@@ -35,7 +26,7 @@ namespace Asset
             void ScanPath(std::string path);
             std::list<File*> GetAllFiles();
             bool HasFolder(std::string path);
-            FolderTree* GetFolderTreeByPath(std::string path);
             std::string GetContentList();
+            std::vector<std::string> GetAllFilesFromPath(std::string path);
     };
 } // namespace Asset

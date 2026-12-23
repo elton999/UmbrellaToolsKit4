@@ -6,6 +6,7 @@ TEST_CASE("init without any integration")
 	Umbrella::RenderWindow renderWindow = {};
 	renderWindow.StartUp();
 	REQUIRE(renderWindow.BackendIntegration == NULL);
+    renderWindow.ShutDown();
 }
 
 TEST_CASE("Is runnig without any integration")
@@ -13,4 +14,5 @@ TEST_CASE("Is runnig without any integration")
 	Umbrella::RenderWindow renderWindow = {};
 	renderWindow.StartUp();
 	REQUIRE_FALSE(renderWindow.IsRunning());
+    renderWindow.ShutDown();
 }

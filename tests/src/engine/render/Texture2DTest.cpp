@@ -1,9 +1,8 @@
-#include <catch2/catch_test_macros.hpp>
 #include "../../../../src/engine/render/Texture2D.h"
 #include "../../../../src/engine/core/RenderWindow.h"
 #include "../../../../src/engine/core/platform/graphics_wrappers/integrations/GlwfBackendIntegration.h"
+#include <catch2/catch_test_macros.hpp>
 #include <string>
-
 
 TEST_CASE("Check if the texture is loaded", "[Load]")
 {
@@ -26,4 +25,5 @@ TEST_CASE("Check if the texture is loaded", "[Load]")
 
     REQUIRE(texture.GetWidth() == 0);
     REQUIRE(texture.GetHight() == 0);
+    renderWindow.ShutDown();
 }

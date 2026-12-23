@@ -29,4 +29,5 @@ TEST_CASE("Check size methods", "[SetSize]")
     square->SetSize(glm::vec2(2.0f, 2.0f));
 
     REQUIRE(square->GetSize() == glm::vec2(2.0f, 2.0f));
+    root.ShutDown();
 }

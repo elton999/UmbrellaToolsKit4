@@ -1,14 +1,13 @@
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 
-#include "../../../../src/engine/render/Shader.h"
-#include "../../../../src/engine/core/platform/FileSystem.h"
 #include "../../../../src/engine/core/RenderWindow.h"
+#include "../../../../src/engine/core/platform/FileSystem.h"
 #include "../../../../src/engine/core/platform/graphics_wrappers/integrations/GlwfBackendIntegration.h"
+#include "../../../../src/engine/render/Shader.h"
 
 TEST_CASE("Check if the Shader is loaded", "[Load]")
 {
-
     Umbrella::RenderWindow renderWindow = {};
     renderWindow.BackendIntegration = new Umbrella::GLWF_BackendIntegration;
     renderWindow.StartUp();
@@ -66,4 +65,5 @@ TEST_CASE("Check if the Shader is loaded", "[Load]")
     shader3.Load(path + "2");
 
     REQUIRE_FALSE(shader3.IsShaderReady());
+    renderWindow.ShutDown();
 }

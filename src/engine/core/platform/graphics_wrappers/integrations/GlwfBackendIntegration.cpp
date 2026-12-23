@@ -1,7 +1,13 @@
 #include "GlwfBackendIntegration.h"
+#include "backends/imgui_impl_glfw.h"
+#include "backends/imgui_impl_opengl3.h"
+#include "imgui.h"
 
 void Umbrella::GLWF_BackendIntegration::Init()
-{
+{ 
+    if (_window != nullptr)
+        return;
+
     if (!glfwInit())
         return;
 
@@ -20,6 +26,7 @@ void Umbrella::GLWF_BackendIntegration::Init()
         glfwTerminate();
         return;
     }
+
     glfwMakeContextCurrent(_window);
     glfwSwapInterval(1); // Enable vsync
     Log::Msg("int game");
@@ -33,11 +40,27 @@ void Umbrella::GLWF_BackendIntegration::Init()
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    // Setup Dear ImGui context
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; // Enable Keyboard Controls
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;  // Enable Gamepad Controls
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;     // IF using Docking Branch
+
+    // Setup Platform/Renderer backends
+    ImGui_ImplGlfw_InitForOpenGL(_window, true); // Second param install_callback=true will install GLFW callbacks and chain to existing ones.
+    ImGui_ImplOpenGL3_Init(glsl_version);
 }
 
 void Umbrella::GLWF_BackendIntegration::Update()
 {
     glfwPollEvents();
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplGlfw_NewFrame();
+    ImGui::NewFrame();
+
     int display_w, display_h;
     glfwGetFramebufferSize(_window, &display_w, &display_h);
     glViewport(0, 0, display_w, display_h);
@@ -47,7 +70,12 @@ void Umbrella::GLWF_BackendIntegration::Update()
 
 void Umbrella::GLWF_BackendIntegration::Close()
 {
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
+
     glfwDestroyWindow(_window);
+    _window = nullptr;
     glfwTerminate();
 }
 
@@ -72,5 +100,8 @@ float Umbrella::GLWF_BackendIntegration::GetTime()
 
 void Umbrella::GLWF_BackendIntegration::ClearScreen()
 {
+    ImGui::Render();
+    
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
     glfwSwapBuffers(_window);
 }

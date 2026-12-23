@@ -1,34 +1,56 @@
 #include "FileSystem.h"
-#include <iostream>
+#include <boost/filesystem.hpp>
 #include <fstream>
+#include <sys/stat.h>
 
 std::string Umbrella::FileSystem::Read(std::string path)
 {
-	std::string result;
-    std::string resultfinal;
-	std::ifstream File(path);
+    std::string result;
+    std::string resultfinal = "";
+    std::ifstream File(path);
     bool isFirstLine = true;
 
-	while (std::getline(File, result))
-	{
+    if (!HasPath(path))
+    {
+        return resultfinal;
+    }
+
+    while (std::getline(File, result))
+    {
         if (isFirstLine)
             resultfinal = result;
         else
             resultfinal += "\n" + result;
 
         isFirstLine = false;
-	}
+    }
 
-	File.close();
+    File.close();
 
-	return resultfinal;
+    return resultfinal;
 }
 
 void Umbrella::FileSystem::Write(std::string path, std::string content)
 {
-	std::ofstream File(path);
+    boost::filesystem::path pathFile = path;
 
-	File << content;
+    if (pathFile.has_parent_path())
+    {
+        boost::filesystem::create_directories(pathFile.parent_path());
+    }
 
-	File.close();
+    std::ofstream File(path);
+
+    File << content;
+
+    File.close();
+}
+
+bool Umbrella::FileSystem::HasPath(std::string path)
+{
+    const char* file = path.c_str();
+
+    struct stat sb;
+
+    return stat(file, &sb) == 0 && !(sb.st_mode & S_IFDIR);
 }

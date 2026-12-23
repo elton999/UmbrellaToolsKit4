@@ -11,7 +11,7 @@ namespace Umbrella
     class GLWF_BackendIntegration : public GraphicBackend
     {
         private:
-            GLFWwindow* _window;
+            GLFWwindow* _window = nullptr;
 
         public:
             void Init() override;

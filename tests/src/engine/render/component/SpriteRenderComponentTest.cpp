@@ -27,6 +27,7 @@ TEST_CASE("Check Scale methods", "[SetScale]")
     spriteComponent->SetScale(glm::vec2(2.0f, 2.0f));
 
     REQUIRE(spriteComponent->GetScale() == glm::vec2(2.0f, 2.0f));
+    root.ShutDown();
 }
 
 TEST_CASE("Check transparence methods", "[SetTransparence]")
@@ -44,6 +45,7 @@ TEST_CASE("Check transparence methods", "[SetTransparence]")
     spriteComponent->SetTransparence(0.1f);
 
     REQUIRE(spriteComponent->GetTransparence() == 0.1f);
+    root.ShutDown();
 }
 
 TEST_CASE("Check color methods", "[SetSpriteColor]")
@@ -61,6 +63,7 @@ TEST_CASE("Check color methods", "[SetSpriteColor]")
     spriteComponent->SetSpriteColor(glm::vec4(5.0f, 2.0f, 5.0f, 1.0f));
 
     REQUIRE(spriteComponent->GetSpriteColor() == glm::vec4(5.0f, 2.0f, 5.0f, 1.0f));
+    root.ShutDown();
 }
 
 TEST_CASE("Check SetFillSpriteColor methods", "[SetFillSpriteColor]")
@@ -78,6 +81,7 @@ TEST_CASE("Check SetFillSpriteColor methods", "[SetFillSpriteColor]")
     spriteComponent->SetFillSpriteColor(glm::vec4(5.0f, 2.0f, 5.0f, 1.0f));
 
     REQUIRE(spriteComponent->GetFillSpriteColor() == glm::vec4(5.0f, 2.0f, 5.0f, 1.0f));
+    root.ShutDown();
 }
 
 TEST_CASE("Check SetRotation methods", "[SetRotation]")
@@ -106,6 +110,7 @@ TEST_CASE("Check SetRotation methods", "[SetRotation]")
     spriteComponent->SetRotation2D(3.0f);
 
     REQUIRE(spriteComponent->GetRotation() == glm::vec3(2.0f, 3.0f, 2.0f));
+    root.ShutDown();
 }
 
 TEST_CASE("Check SetSprite methods", "[SetSprite]")
@@ -129,6 +134,7 @@ TEST_CASE("Check SetSprite methods", "[SetSprite]")
     REQUIRE(spriteComponent->HasSprite());
 
     REQUIRE(spriteComponent->GetSprite() == sprite);
+    root->ShutDown();
 }
 
 TEST_CASE("Check Material on sprite render")
@@ -155,4 +161,5 @@ TEST_CASE("Check Material on sprite render")
     REQUIRE(spriteComponent->GetMaterial()->GetFloat("transparence") == 0.5f);
     REQUIRE(spriteComponent->GetMaterial()->GetVec4("color") == glm::vec4(5.0f, 2.0f, 5.0f, 1.0f));
     REQUIRE(spriteComponent->GetMaterial()->GetVec4("fillColor") == glm::vec4(6.0f, 2.0f, 6.0f, 1.0f));
+    root->ShutDown();
 }

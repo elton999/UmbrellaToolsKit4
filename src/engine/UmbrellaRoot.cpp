@@ -30,8 +30,8 @@ void Umbrella::UmbrellaRoot::Run()
 {
     while (RenderWindow->IsRunning())
     {
-        Timer->Run();
         RenderWindow->Run();
+        Timer->Run();
         InputHandler->Run();
         SceneManager->Run();
 

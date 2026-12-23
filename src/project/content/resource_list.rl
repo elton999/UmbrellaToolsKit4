@@ -1,0 +1,15 @@
+19448959-b536-4ae4-a208-f68712a37582
+resource_list.rl
+resource_list.rl
+2d7d4251-584d-4f86-a6f4-80b190cc77b3
+Testing/fontImportTest.ttf
+Testing/fontImportTest.ttf
+2b9f0d53-72b2-4845-9fdd-542503f100be
+Testing/fontImportTest2.ttf
+Testing/fontImportTest2.ttf
+905a9d68-2714-4e03-83d7-e7329b3ce7ab
+Testing/fontImportTest3.ttf
+Testing/fontImportTest3.ttf
+39c7b3dd-1964-4520-8fed-abe5228c956e
+Testing/texture_test.png
+Testing/texture_test.png

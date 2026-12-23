@@ -9,10 +9,10 @@
 TEST_CASE("Add File")
 {
     Asset::AssetManager manager = {};
-    Asset::File* newFile1 = new Asset::File{"1", "player.png", "sprites/character/player.png"};
-    Asset::File* newFile2 = new Asset::File{"2", "hit.ogg", "songs/sfx/hit.ogg"};
-    Asset::File* newFile3 = new Asset::File{"3", "root.file", "root.file"};
-    Asset::File* npcFile = new Asset::File{"4", "npc.png", "sprites/character/npc.png"};
+    Asset::File* newFile1 = new Asset::File{"1", "sprites/character/player.png"};
+    Asset::File* newFile2 = new Asset::File{"2", "songs/sfx/hit.ogg"};
+    Asset::File* newFile3 = new Asset::File{"3", "root.file"};
+    Asset::File* npcFile = new Asset::File{"4", "sprites/character/npc.png"};
 
     REQUIRE(manager.GetAllFiles().size() == 0);
     REQUIRE_FALSE(manager.HasFile(newFile1->Path));
@@ -50,10 +50,10 @@ TEST_CASE("Add File")
 TEST_CASE("Folder Tree navegation")
 {
     Asset::AssetManager manager = {};
-    Asset::File* newFile1 = new Asset::File{"1", "player.png", "sprites/character/player.png"};
-    Asset::File* newFile2 = new Asset::File{"4", "player.png", "sprites/character/npc.png"};
-    Asset::File* newFile3 = new Asset::File{"2", "hit.ogg", "songs/sfx/hit.ogg"};
-    Asset::File* newFile4 = new Asset::File{"3", "root.file", "root.file"};
+    Asset::File* newFile1 = new Asset::File{"1", "sprites/character/player.png"};
+    Asset::File* newFile2 = new Asset::File{"4", "sprites/character/npc.png"};
+    Asset::File* newFile3 = new Asset::File{"2", "songs/sfx/hit.ogg"};
+    Asset::File* newFile4 = new Asset::File{"3", "root.file"};
 
     manager.AddFile(newFile1);
     manager.AddFile(newFile2);
@@ -76,9 +76,9 @@ TEST_CASE("Folder Tree navegation")
 TEST_CASE("test GetContentList method")
 {
     Asset::AssetManager manager = {};
-    Asset::File* newFile1 = new Asset::File{"1", "player.png", "sprites/character/player.png"};
-    Asset::File* newFile2 = new Asset::File{"2", "hit1.ogg", "songs/sfx/hit1.ogg"};
-    Asset::File* newFile3 = new Asset::File{"3", "hit2.ogg", "songs/sfx/hit2.ogg"};
+    Asset::File* newFile1 = new Asset::File{"1", "sprites/character/player.png"};
+    Asset::File* newFile2 = new Asset::File{"2", "songs/sfx/hit1.ogg"};
+    Asset::File* newFile3 = new Asset::File{"3", "songs/sfx/hit2.ogg"};
 
     manager.AddFile(newFile1);
     manager.AddFile(newFile2);
@@ -99,9 +99,9 @@ TEST_CASE("test GetContentList method")
 
 TEST_CASE("test scanning a folder")
 {
-    Asset::File* newFile1 = new Asset::File{"1", "player.png", "sprites/character/player.png"};
-    Asset::File* newFile2 = new Asset::File{"2", "hit.ogg", "songs/sfx/hit.ogg"};
-    Asset::File* newFile3 = new Asset::File{"3", "hit2.ogg", "songs/sfx/hit2.ogg"};
+    Asset::File* newFile1 = new Asset::File{"1", "sprites/character/player.png"};
+    Asset::File* newFile2 = new Asset::File{"2", "songs/sfx/hit.ogg"};
+    Asset::File* newFile3 = new Asset::File{"3", "songs/sfx/hit2.ogg"};
 
     Umbrella::FileSystem::Write("Testing/ContentTestScan/sprites/player.png", "");
     Umbrella::FileSystem::Write("Testing/ContentTestScan/sprites/npc.png", "");

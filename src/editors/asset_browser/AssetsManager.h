@@ -8,7 +8,6 @@ namespace Asset
     struct File
     {
             std::string Id;
-            std::string Name;
             std::string Path;
     };
 

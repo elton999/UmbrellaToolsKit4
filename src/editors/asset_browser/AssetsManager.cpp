@@ -100,7 +100,7 @@ void Asset::AssetManager::ScanPath(std::string path)
 
     for (std::string filePath : files)
     {
-        Asset::File* file = new Asset::File{Umbrella::UniqueId::GetId(), filePath, filePath};
+        Asset::File* file = new Asset::File{Umbrella::UniqueId::GetId(), filePath};
         AddFile(file);
     }
 }

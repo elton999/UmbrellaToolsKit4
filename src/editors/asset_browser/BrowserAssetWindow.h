@@ -11,7 +11,6 @@ namespace Asset
         private:
             Asset::BuildListResource* _listResources;
             Asset::AssetManager* _assetsManager;
-            int _selectableItem = -1;
             std::string _currentPath = "";
 
         public:
@@ -22,5 +21,8 @@ namespace Asset
 
             void OnInit() override;
             void Draw() override;
+
+            void BackToLastPath();
+            std::string GetPath();
     };
 } // namespace Asset

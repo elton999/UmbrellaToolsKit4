@@ -1,11 +1,9 @@
 #include "BrowserAssetWindow.h"
+#include "../../engine/core/Utils.h"
 #include "../../engine/core/config/ResourcesConfig.cpp"
 #include "../../engine/core/platform/FileSystem.h"
 #include "AssetsManager.h"
 #include "BuildListResource.h"
-
-#include "Utils.h"
-#include "boost/exception/exception.hpp"
 #include "content_build/CopyFileBuildContentIntegration.h"
 #include "imgui.h"
 #include "imgui_internal.h"
@@ -25,6 +23,7 @@ void Asset::BrowserAssetWindow::OnInit()
     _listResources->AddTypeBuild("ogg", contentBuildMethod);
     _listResources->AddTypeBuild("json", contentBuildMethod);
     _listResources->AddTypeBuild("xml", contentBuildMethod);
+    _listResources->SetBuidlPath(UMBRELLA_RESOURCE_BUILD_PATH);
     _listResources->Load(UMBRELLA_RESOURCE_LIST_PATH);
 
     for (auto asset : _listResources->GetAllAssets())
@@ -74,17 +73,16 @@ void Asset::BrowserAssetWindow::Draw()
             {
                 ImGui::TableNextRow();
                 ImGui::TableNextColumn();
-                if (ImGui::Selectable("..", _selectableItem == 0, ImGuiSelectableFlags_SpanAllColumns))
+                if (ImGui::Selectable("..", false, ImGuiSelectableFlags_SpanAllColumns))
                 {
+                    BackToLastPath();
                 }
                 ImGui::TableNextColumn();
                 ImGui::Text(" ");
             }
 
-            int selectIndex = 0;
             for (auto item : _assetsManager->GetAllFilesFromPath(_currentPath))
             {
-                selectIndex++;
                 ImGui::TableNextRow();
                 ImGui::TableNextColumn();
 
@@ -96,9 +94,9 @@ void Asset::BrowserAssetWindow::Draw()
                 }
                 else
                 {
-                    if (ImGui::Selectable(item.c_str(), _selectableItem == selectIndex, ImGuiSelectableFlags_SpanAllColumns))
+                    if (ImGui::Selectable(item.c_str(), false, ImGuiSelectableFlags_SpanAllColumns))
                     {
-                        _currentPath += item;
+                        _currentPath += item + "/";
                     }
                     ImGui::TableNextColumn();
                     ImGui::Text("FOLDER");
@@ -108,4 +106,22 @@ void Asset::BrowserAssetWindow::Draw()
         ImGui::EndTable();
     }
     ImGui::End();
+}
+
+void Asset::BrowserAssetWindow::BackToLastPath()
+{
+    std::vector<std::string> folders = Umbrella::Utils_SplitString(_currentPath, "/");
+    std::string newPath = "";
+
+    for (int folderIndex = 0; folderIndex < folders.size() - 1; folderIndex++)
+    {
+        newPath += folders[folderIndex];
+        newPath += "/";
+    }
+    _currentPath = newPath;
+}
+
+std::string Asset::BrowserAssetWindow::GetPath()
+{
+    return _currentPath;
 }

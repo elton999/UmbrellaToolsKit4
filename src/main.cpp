@@ -3,7 +3,6 @@
 #include "engine/render/component/SquareRenderComponent.h"
 #include "engine/render/component/TextRenderComponent.h"
 #include "engine/scene/Scene.h"
-#include "render/component/TextRenderComponent.h"
 #include "resources/FontResource.h"
 
 int main()

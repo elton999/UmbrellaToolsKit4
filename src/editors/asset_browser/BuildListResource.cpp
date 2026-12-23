@@ -3,6 +3,7 @@
 #include "../../engine/core/debug/Log.h"
 #include "../../engine/core/platform/FileSystem.h"
 #include "content_build/BuildContentMethod.h"
+#include <list>
 #include <vector>
 
 void Asset::BuildListResource::Load(std::string path)
@@ -13,6 +14,8 @@ void Asset::BuildListResource::Load(std::string path)
     std::string content = Umbrella::FileSystem::Read(path);
 
     std::vector<std::string> lines = Umbrella::Utils_SplitString(content, "\n");
+    if (lines.size() <= 1)
+        return;
 
     for (int lineIndex = 0; lineIndex < lines.size(); lineIndex++)
     {
@@ -86,6 +89,11 @@ Asset::AssetBuildSettings Asset::BuildListResource::GetAssetById(std::string id)
     }
 
     return {};
+}
+
+std::list<Asset::AssetBuildSettings> Asset::BuildListResource::GetAllAssets()
+{
+    return _assets;
 }
 
 void Asset::BuildListResource::RemoveAsset(std::string id)

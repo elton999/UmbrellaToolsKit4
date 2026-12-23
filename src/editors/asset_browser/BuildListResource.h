@@ -33,6 +33,7 @@ namespace Asset
             bool HasAssetId(std::string id);
             void RemoveAsset(std::string id);
             AssetBuildSettings GetAssetById(std::string id);
+            std::list<AssetBuildSettings> GetAllAssets();
 
             void AddTypeBuild(std::string type, Asset::BuildContentMethod* buildMethod);
             bool HasTypeBuild(std::string type);

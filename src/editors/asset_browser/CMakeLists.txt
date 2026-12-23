@@ -15,9 +15,10 @@ set(asset_browser_sources
 "content_build/CopyFileBuildContentIntegration.cpp"
 "BuildListResource.h"
 "BuildListResource.cpp"
-"BrowserAssetWindow.h"
 "AssetsManager.h"
 "AssetsManager.cpp"
+"BrowserAssetWindow.h"
+"BrowserAssetWindow.cpp"
 )
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")

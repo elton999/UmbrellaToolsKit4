@@ -19,19 +19,12 @@ void Asset::BuildListResource::Load(std::string path)
 
     for (int lineIndex = 0; lineIndex < lines.size(); lineIndex++)
     {
-        if (lineIndex == 0)
-        {
-            SetBuidlPath(lines[lineIndex]);
-        }
-        else
-        {
-            std::string id = lines[lineIndex];
-            std::string assetPath = lines[lineIndex + 1];
-            std::string assetBuildPath = lines[lineIndex + 2];
+        std::string id = lines[lineIndex];
+        std::string assetPath = lines[lineIndex + 1];
+        std::string assetBuildPath = lines[lineIndex + 2];
 
-            AddAsset({id, assetPath, assetBuildPath});
-            lineIndex += 2;
-        }
+        AddAsset({id, assetPath, assetBuildPath});
+        lineIndex += 2;
     }
 }
 
@@ -50,6 +43,16 @@ void Asset::BuildListResource::SetBuidlPath(std::string path)
 std::string Asset::BuildListResource::GetBuildPath()
 {
     return _buildPath;
+}
+
+void Asset::BuildListResource::SetContentPath(std::string path)
+{
+    _contentPath = path;
+}
+
+std::string Asset::BuildListResource::GetContentPath()
+{
+    return _contentPath;
 }
 
 void Asset::BuildListResource::AddAsset(Asset::AssetBuildSettings asset)
@@ -136,7 +139,10 @@ bool Asset::BuildListResource::HasTypeBuild(std::string type)
 Asset::BuildContentMethod* Asset::BuildListResource::GetTypeBuild(std::string type)
 {
     if (!HasTypeBuild(type))
-        return {};
+    {
+        Asset::BuildContentMethod* buildMethod = new Asset::BuildContentMethod;
+        return buildMethod;
+    }
 
     return _buildMethodsByType.at(type);
 }
@@ -167,9 +173,11 @@ void Asset::BuildListResource::BuildAsset(std::string id)
             std::string type = fileType.back();
             Log::Msg(item.Path);
 
-            Asset::BuildContentMethod* buildMehtod = GetTypeBuild(type);
-            buildMehtod->SetBuildPath(item.Path);
-            buildMehtod->Build(item.BuildPath);
+            auto buildMehtod = GetTypeBuild(type);
+            buildMehtod->SetBuildPath(GetContentPath() + item.Path);
+            std::string buildPathAsset = GetBuildPath();
+            buildPathAsset += item.BuildPath;
+            buildMehtod->Build(buildPathAsset);
 
             return;
         }

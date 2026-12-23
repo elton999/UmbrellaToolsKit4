@@ -18,11 +18,13 @@ void Asset::BrowserAssetWindow::OnInit()
         Umbrella::FileSystem::Write(UMBRELLA_RESOURCE_LIST_PATH, "");
     }
 
-    Asset::CopyFileBuildContentIntegration* contentBuildMethod = new Asset::CopyFileBuildContentIntegration;
+    Asset::CopyFileBuildContentIntegration* contentBuildMethod = new Asset::CopyFileBuildContentIntegration;;
     _listResources->AddTypeBuild("png", contentBuildMethod);
     _listResources->AddTypeBuild("ogg", contentBuildMethod);
     _listResources->AddTypeBuild("json", contentBuildMethod);
     _listResources->AddTypeBuild("xml", contentBuildMethod);
+    _listResources->AddTypeBuild("ttf", contentBuildMethod);
+    _listResources->SetContentPath(UMBRELLA_RESOURCE_PATH);
     _listResources->SetBuidlPath(UMBRELLA_RESOURCE_BUILD_PATH);
     _listResources->Load(UMBRELLA_RESOURCE_LIST_PATH);
 
@@ -60,11 +62,12 @@ void Asset::BrowserAssetWindow::Draw()
         ImGui::SameLine();
         if (ImGui::Button("Build"))
         {
+            _listResources->BuildAllAssets();
         }
         ImGui::SameLine();
         if (ImGui::Button("Scan New Items"))
         {
-            _assetsManager->ScanPath(UMBRELLA_RESOURCE_PATH);
+            ScanDirectoryContent();
         }
         ImGui::Text("%s", _currentPath.c_str());
         ImGui::BeginTable("table asset browser", 3, ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersOuter);
@@ -106,6 +109,29 @@ void Asset::BrowserAssetWindow::Draw()
         ImGui::EndTable();
     }
     ImGui::End();
+}
+
+void Asset::BrowserAssetWindow::ScanDirectoryContent()
+{
+    _assetsManager->ScanPath(UMBRELLA_RESOURCE_PATH);
+
+    for (auto asset : _assetsManager->GetAllFiles())
+    {
+        _listResources->AddAsset({asset->Id, asset->Path, asset->Path});
+    }
+
+    std::string resource_list = "";
+    for (auto resource : _listResources->GetAllAssets())
+    {
+        resource_list += resource.Id;
+        resource_list += "\n";
+        resource_list += resource.Path;
+        resource_list += "\n";
+        resource_list += resource.BuildPath;
+        resource_list += "\n";
+    }
+
+    Umbrella::FileSystem::Write(UMBRELLA_RESOURCE_LIST_PATH, resource_list);
 }
 
 void Asset::BrowserAssetWindow::BackToLastPath()

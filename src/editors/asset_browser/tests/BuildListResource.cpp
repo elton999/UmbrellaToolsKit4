@@ -34,6 +34,7 @@ TEST_CASE("build by type")
     Asset::BuildListResource listResource = {};
     Asset::AssetBuildSettings assetSettingsTxt = {"1", "content/test.txt", "build/test.txt"};
     Asset::AssetBuildSettings assetSettingsJson = {"2", "content/test.json", "build/test.json"};
+    Asset::AssetBuildSettings assetSettingsXml = {"3", "content/test.xml", "build/test.xml"};
 
     TxtBuildTest txtBuild = {};
     JsonBuildTest jsonBuild = {};
@@ -43,6 +44,7 @@ TEST_CASE("build by type")
 
     listResource.AddAsset(assetSettingsTxt);
     listResource.AddAsset(assetSettingsJson);
+    listResource.AddAsset(assetSettingsXml);
 
     listResource.BuildAllAssets();
 
@@ -59,13 +61,17 @@ TEST_CASE("build by type")
 TEST_CASE("build path")
 {
     Asset::BuildListResource listResource = {};
-    std::string path = "path/contente/";
+    std::string path = "path/build/";
+    std::string pathContent = "path/content";
 
     REQUIRE(listResource.GetBuildPath().empty());
+    REQUIRE(listResource.GetContentPath().empty());
 
     listResource.SetBuidlPath(path);
+    listResource.SetContentPath(pathContent);
 
     REQUIRE(listResource.GetBuildPath().compare(path) == 0);
+    REQUIRE(listResource.GetContentPath().compare(pathContent) == 0);
 }
 
 TEST_CASE("add build content method")
@@ -117,7 +123,6 @@ TEST_CASE("Load build list resource")
     std::string path2Build = "build/test.json";
 
     Umbrella::FileSystem::Write("Testing/content.rl",
-                                "Testing/\n"
                                 "12\n"
                                 "content/test.txt\n"
                                 "build/test.txt\n"
@@ -138,6 +143,4 @@ TEST_CASE("Load build list resource")
 
     REQUIRE(listResource.GetAssetById("12").Path.compare(path1) == 0);
     REQUIRE(listResource.GetAssetById("34").BuildPath.compare(path2Build) == 0);
-
-    REQUIRE(listResource.GetBuildPath().compare("Testing/") == 0);
 };

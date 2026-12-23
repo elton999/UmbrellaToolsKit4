@@ -22,6 +22,8 @@ namespace Asset
             void OnInit() override;
             void Draw() override;
 
+            void ScanDirectoryContent();
+
             void BackToLastPath();
             std::string GetPath();
     };

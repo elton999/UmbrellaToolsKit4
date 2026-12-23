@@ -18,6 +18,7 @@ namespace Asset
     {
         private:
             std::string _buildPath;
+            std::string _contentPath;
             std::list<AssetBuildSettings> _assets = {};
             std::map<std::string, Asset::BuildContentMethod*> _buildMethodsByType = {};
 
@@ -27,6 +28,9 @@ namespace Asset
 
             void SetBuidlPath(std::string path);
             std::string GetBuildPath();
+
+            void SetContentPath(std::string path);
+            std::string GetContentPath();
 
             void AddAsset(AssetBuildSettings asset);
             bool HasAsset(AssetBuildSettings asset);

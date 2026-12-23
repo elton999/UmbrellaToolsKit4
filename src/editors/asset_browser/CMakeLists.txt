@@ -24,7 +24,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
 endif()
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-  add_executable(asset_browser "main.cpp")
+  add_executable(asset_browser "main.cpp"  ${asset_browser_sources})
 elseif(WIN32 AND CMAKE_BUILD_TYPE STREQUAL "Release")
   add_executable(asset_browser WIN32 "main.cpp" ${asset_browser_sources})
   if(MSVC)

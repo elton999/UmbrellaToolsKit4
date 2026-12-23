@@ -1,8 +1,14 @@
 #include "AssetsManager.h"
+#include "../../engine/core/UniqueId.h"
 #include "../../engine/core/Utils.h"
 #include "../../engine/core/debug/Log.h"
+#include "boost/filesystem/directory.hpp"
+#include "boost/filesystem/path.hpp"
+#include <algorithm>
+#include <boost/filesystem.hpp>
 #include <list>
 #include <set>
+#include <sys/stat.h>
 #include <vector>
 
 void Asset::AssetManager::AddFile(Asset::File* file)
@@ -63,6 +69,40 @@ void Asset::AssetManager::RemoveFileById(std::string id)
 
 void Asset::AssetManager::ScanPath(std::string path)
 {
+    Log::Msg("Scanning path:");
+    Log::Msg(path);
+    Log::Msg("...");
+
+    std::vector<std::string> files = {};
+
+    for (boost::filesystem::recursive_directory_iterator end, dir(path); dir != end; ++dir)
+    {
+        if (!dir->is_directory())
+        {
+            std::string filename = dir->path().string();
+            filename = filename.erase(0, path.size());
+            Log::Msg(filename);
+            files.push_back(filename);
+        }
+    }
+
+    std::list<Asset::File*> newFiles = {};
+    for (auto item : _allFiles)
+    {
+        if (find(files.begin(), files.end(), item->Path) != files.end())
+        {
+            newFiles.push_back(item);
+            Log::Msg(item->Path);
+        }
+    }
+    _allFiles.clear();
+    _allFiles = newFiles;
+
+    for (std::string filePath : files)
+    {
+        Asset::File* file = new Asset::File{Umbrella::UniqueId::GetId(), filePath, filePath};
+        AddFile(file);
+    }
 }
 
 std::list<Asset::File*> Asset::AssetManager::GetAllFiles()
@@ -119,6 +159,7 @@ std::vector<std::string> Asset::AssetManager::GetAllFilesFromPath(std::string pa
 
 std::string Asset::AssetManager::GetContentList()
 {
+    Log::Msg("Creating Content List ...");
     std::string result;
     for (auto item : _allFiles)
     {

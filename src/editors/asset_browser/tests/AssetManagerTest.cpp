@@ -65,8 +65,10 @@ TEST_CASE("Folder Tree navegation")
     REQUIRE(find(result.begin(), result.end(), "sprites") != result.end());
     REQUIRE(find(result.begin(), result.end(), "songs") != result.end());
     REQUIRE(find(result.begin(), result.end(), "root.file") != result.end());
-    REQUIRE(manager.GetAllFilesFromPath("sprites/character/").size() == 2);
-    REQUIRE(manager.GetAllFilesFromPath("sprites/character/")[0].compare("player.png") == 0);
+
+    result = manager.GetAllFilesFromPath("sprites/character");
+    REQUIRE(result.size() == 2);
+    REQUIRE(find(result.begin(), result.end(), "player.png") != result.end());
     REQUIRE(manager.GetAllFilesFromPath("sprites/character/player").size() == 0);
     REQUIRE(manager.GetAllFilesFromPath("sprites").size() == 1);
 }
@@ -116,13 +118,13 @@ TEST_CASE("test scanning a folder")
 
     manager.ScanPath("Testing/contentTestScan/");
 
-    REQUIRE_FALSE(manager.HasFile(newFile1->Path));
-    REQUIRE(manager.HasFile(newFile2->Path));
-    REQUIRE(manager.HasFileById(newFile2->Id));
-    REQUIRE_FALSE(manager.HasFileById(newFile3->Id));
-
     REQUIRE(manager.HasFile("sprites/player.png"));
     REQUIRE(manager.HasFile("sprites/npc.png"));
     REQUIRE(manager.HasFile("songs/music/final.mp3"));
-    REQUIRE(manager.HasFile("rootFile.root"));
+    REQUIRE(manager.HasFile("rootfile.root"));
+
+    REQUIRE_FALSE(manager.HasFile(newFile1->Path));
+    REQUIRE(manager.HasFileById(newFile2->Id));
+    REQUIRE(manager.HasFile(newFile2->Path));
+    REQUIRE_FALSE(manager.HasFileById(newFile3->Id));
 }

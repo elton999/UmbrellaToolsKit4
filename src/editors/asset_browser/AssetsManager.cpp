@@ -81,6 +81,7 @@ void Asset::AssetManager::ScanPath(std::string path)
         {
             std::string filename = dir->path().string();
             filename = filename.erase(0, path.size());
+            std::replace(filename.begin(), filename.end(), '\\', '/');
             Log::Msg(filename);
             files.push_back(filename);
         }

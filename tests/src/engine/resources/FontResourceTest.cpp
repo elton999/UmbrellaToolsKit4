@@ -5,7 +5,7 @@
 
 TEST_CASE("Check font load", "[HasContent][resource != null]")
 {
-    std::string path = "Testing/Temporary/fontImportTest.ttf";
+    std::string path = "content/Testing/fontImportTest.ttf";
     Umbrella::UmbrellaRoot root = {};
     root.StartUp();
 
@@ -22,7 +22,7 @@ TEST_CASE("Check font load", "[HasContent][resource != null]")
 
 TEST_CASE("Try to load a invalid font")
 {
-    std::string path = "Testing/Temporary/fakeFontImport.ttf";
+    std::string path = "content/Testing/fakeFontImport.ttf";
     Umbrella::UmbrellaRoot root = {};
     root.StartUp();
 

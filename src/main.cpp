@@ -23,7 +23,7 @@ int main()
         mainScene->AddGameObject(gameObject2);
 
         auto* sprite = new Umbrella::Sprite;
-        sprite->Path = "Testing/Temporary/texture_test.png";
+        sprite->Path = "content/Testing/texture_test.png";
         auto* spriteRender = mainScene->AddComponent<Umbrella::SpriteRenderComponent>(gameObject);
         spriteRender->SetSprite(sprite);
         spriteRender->SetRotation2D(0.5f);
@@ -36,7 +36,7 @@ int main()
         auto* text = mainScene->AddComponent<Umbrella::TextRenderComponent>(gameObject2);
         text->SetText("Hello World 123!");
         text->SetFontSize(0.2f);
-        text->SetFont(umbrellaToolsKit.ResourceManager->Load<Umbrella::FontResource>("Testing/Temporary/fontImportTest.ttf"));
+        text->SetFont(umbrellaToolsKit.ResourceManager->Load<Umbrella::FontResource>("content/Testing/fontImportTest.ttf"));
     }
 
     umbrellaToolsKit.Run();

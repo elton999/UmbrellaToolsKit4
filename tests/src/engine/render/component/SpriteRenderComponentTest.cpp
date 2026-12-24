@@ -125,7 +125,7 @@ TEST_CASE("Check SetSprite methods", "[SetSprite]")
     Umbrella::SpriteRenderComponent* spriteComponent = scene->AddComponent<Umbrella::SpriteRenderComponent>(gameObject);
 
     Umbrella::Sprite* sprite = new Umbrella::Sprite;
-    sprite->Path = "Testing/Temporary/texture_test.png";
+    sprite->Path = "content/Testing/texture_test.png";
 
     REQUIRE_FALSE(spriteComponent->HasSprite());
 

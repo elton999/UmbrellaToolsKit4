@@ -10,7 +10,7 @@ TEST_CASE("Check if the texture is loaded", "[Load]")
     renderWindow.BackendIntegration = new Umbrella::GLWF_BackendIntegration;
     renderWindow.StartUp();
 
-    std::string path = "Testing/Temporary/texture_test.png";
+    std::string path = "content/Testing/texture_test.png";
     Umbrella::Texture2D texture = {};
 
     REQUIRE(texture.GetWidth() == 0);
